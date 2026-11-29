@@ -52,8 +52,8 @@ are displayed in the dashboard.
 
 Clone the repository:
 
-    git clone https://github.com/REB3L7/AI-Email-Summarizer.git
-    cd AI-Email-Summarizer
+    git clone https://github.com/REB3L7/AI-Email-Assistant.git
+    cd AI-Email-Assistant
 
 Create and activate a virtual environment:
 
