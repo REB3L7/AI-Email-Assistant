@@ -1,5 +1,7 @@
 # AI Email Assistant
 
+[![Continuous Integration](https://github.com/REB3L7/AI-Email-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/REB3L7/AI-Email-Assistant/actions/workflows/ci.yml)
+
 An intelligent email analysis application that transforms
 lengthy emails into concise summaries, actionable tasks,
 deadlines, priority classifications, and suggested replies.
