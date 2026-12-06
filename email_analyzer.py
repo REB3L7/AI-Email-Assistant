@@ -7,7 +7,7 @@ from google.genai import types
 from pydantic import BaseModel, ValidationError
 from typing import Literal
 
-load_dotenv(override=True)
+load_dotenv()
 
 logger = logging.getLogger(__name__)
 

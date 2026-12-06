@@ -62,7 +62,7 @@ Create and activate a virtual environment:
 
 Install dependencies:
 
-    pip install -r requirements.txt
+    pip install -r requirements-local.txt
 
 Create a .env file in the project root:
 
@@ -100,3 +100,71 @@ performance benchmarking, and cloud deployment are planned.
 ## Author
 
 Olumoroti Ojo-Akinkunmi
+
+## Reliability and Security
+
+The application implements several defensive controls:
+
+- Rate limiting: 5 analysis requests per minute and
+  30 requests per hour per client IP.
+- Maximum request size of 10 MB.
+- Maximum input length of 50,000 characters.
+- PDF signature validation and a 100-page limit.
+- Rejection of encrypted PDFs and invalid text encoding.
+- HTTP security headers and no-store cache directives.
+- Environment-based configuration.
+- Configurable local inference fallback.
+- Structured response validation using Pydantic.
+- Error logging without intentionally logging email content.
+
+## Automated Testing
+
+The project includes 28 automated test cases covering
+application functionality, security controls, input validation,
+file processing, and AI model failure handling.
+
+### Verified Results
+
+| Metric | Result |
+|---|---|
+| Automated tests | 28 |
+| Passing tests | 28 |
+| Test pass rate | 100% |
+| Test execution time | 0.56 seconds |
+| Known dependency vulnerabilities detected | 0 |
+
+Results recorded on December 6, 2026, using Python 3.14.7
+on macOS.
+
+AI responses are mocked during automated testing to ensure
+repeatability without consuming external API quota.
+Test execution time does not represent live AI inference latency.
+
+### Running Tests
+
+    pip install -r requirements-dev.txt
+    python -m pytest tests/ -v
+
+### Dependency Security Audit
+
+    python -m pip_audit
+
+## Installation Profiles
+
+| File | Purpose |
+|---|---|
+| requirements.txt | Lightweight cloud deployment |
+| requirements-local.txt | Full local inference support |
+| requirements-dev.txt | Development and testing |
+
+For lightweight cloud deployments, configure:
+
+    ENABLE_LOCAL_FALLBACK=false
+
+For local development with Hugging Face inference, configure:
+
+    ENABLE_LOCAL_FALLBACK=true
+
+The current in-memory rate limiter is intended for local
+development and requires shared storage and appropriate
+proxy configuration for multi-worker production deployment.
