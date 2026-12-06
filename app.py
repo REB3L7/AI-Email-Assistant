@@ -116,7 +116,19 @@ def local_summarize(text):
 
 
 @app.route("/", methods=["GET", "POST"])
-@limiter.limit("5 per minute; 30 per hour", methods=["POST"])
+@limiter.limit(
+    "5 per minute; 30 per hour; 15 per day",
+    methods=["POST"]
+)
+@limiter.shared_limit(
+    os.getenv(
+        "GLOBAL_RATE_LIMIT",
+        "10 per minute; 50 per hour; 100 per day"
+    ),
+    scope="global_analysis",
+    key_func=lambda: "all_visitors",
+    methods=["POST"]
+)
 def index():
     analysis = None
     summary = None

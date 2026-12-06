@@ -196,3 +196,27 @@ def test_cloud_only_failure(client, monkeypatch):
     })
 
     assert b"The AI service is temporarily unavailable." in response.data
+
+
+def test_global_rate_limiting(client):
+    for i in range(10):
+        response = client.post(
+            "/",
+            data={"email_text": "Test global limit."},
+            environ_overrides={
+                "REMOTE_ADDR": f"192.0.2.{i + 1}"
+            }
+        )
+
+        assert response.status_code == 200
+
+    response = client.post(
+        "/",
+        data={"email_text": "Another request."},
+        environ_overrides={
+            "REMOTE_ADDR": "192.0.2.100"
+        }
+    )
+
+    assert response.status_code == 429
+    assert b"Too many requests" in response.data
