@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 from email_analyzer import analyze_email
 import os
 

@@ -30,7 +30,7 @@ with automated failover and local inference capabilities.
 - Hugging Face Transformers
 - PyTorch
 - Pydantic
-- PyPDF2
+- pypdf
 - HTML, CSS and JavaScript
 
 ## Architecture

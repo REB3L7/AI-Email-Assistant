@@ -1,7 +1,7 @@
 flask
 transformers
 torch
-PyPDF2
+pypdf
 google-genai
 python-dotenv
 pydantic
