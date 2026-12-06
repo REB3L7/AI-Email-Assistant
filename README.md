@@ -1,8 +1,13 @@
 # AI Email Assistant
 
+**Live Demo:** [Launch Application](https://ai-email-assistant-gs90.onrender.com)
+
+> Hosted on Render's free tier. Initial requests may experience a cold start.
+
+
 [![Continuous Integration](https://github.com/REB3L7/AI-Email-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/REB3L7/AI-Email-Assistant/actions/workflows/ci.yml)
 
-An intelligent email analysis application that transforms
+This is an intelligent email analysis application that transforms
 lengthy emails into concise summaries, actionable tasks,
 deadlines, priority classifications, and suggested replies.
 
@@ -214,18 +219,3 @@ benchmark, not a concurrent load test or production SLA.
 Response completeness measures required field presence,
 not semantic accuracy. Results may vary depending on
 network conditions, API availability, and model quotas.
-
-### Public Deployment Protection
-
-The public deployment includes additional abuse protection:
-
-- Per-IP limits: 5 requests/minute, 30/hour, 15/day.
-- Global limits: 10 requests/minute, 50/hour, 100/day.
-- Configurable global limits through GLOBAL_RATE_LIMIT.
-- Cloud-only inference to minimize hosting resource usage.
-
-The automated test suite now includes 29 tests, including
-verification of global rate limiting across distinct IPs.
-
-Rate limits use in-memory storage and reset on server
-restart. They are not guaranteed API spending caps.
