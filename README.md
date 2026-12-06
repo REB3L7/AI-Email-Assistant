@@ -170,3 +170,47 @@ For local development with Hugging Face inference, configure:
 The current in-memory rate limiter is intended for local
 development and requires shared storage and appropriate
 proxy configuration for multi-worker production deployment.
+
+## Performance Benchmarks
+
+Live inference benchmarks were conducted on December 6, 2026,
+using Gemini 3.5 Flash-Lite.
+
+The benchmark consisted of 15 live analysis requests across
+three synthetic email lengths, with five requests per category
+and a five-second delay between requests.
+
+### Overall Results
+
+| Metric | Result |
+|---|---|
+| Total requests | 15 |
+| Successful requests | 15 |
+| Success rate | 100% |
+| Average inference latency | 1.21s |
+| Median inference latency | 1.18s |
+| P95 inference latency | 1.60s |
+| Fastest response | 0.93s |
+| Slowest response | 1.60s |
+| Structured response completeness | 100% |
+| Primary model utilization | 100% |
+
+### Performance by Input Length
+
+| Email length | Average latency | Successful requests |
+|---|---|---|
+| Short | 1.05s | 5/5 |
+| Medium | 1.18s | 5/5 |
+| Long | 1.41s | 5/5 |
+
+### Reproducing the Benchmark
+
+    python -m benchmarks.benchmark
+
+Benchmark results are exported to benchmarks/results.csv.
+
+These results represent a preliminary sequential inference
+benchmark, not a concurrent load test or production SLA.
+Response completeness measures required field presence,
+not semantic accuracy. Results may vary depending on
+network conditions, API availability, and model quotas.
